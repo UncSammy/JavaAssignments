@@ -1,4 +1,3 @@
-
 package com.example.notetakingapplication.controller;
 
 import com.example.notetakingapplication.model.Note;
@@ -24,24 +23,64 @@ public class NoteController {
     @FXML
     public void initialize() {
         notebook = new Notebook();
+
+        notesListView.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observable, oldNote, selectedNote) -> {
+                    if (selectedNote != null) {
+                        titleField.setText(selectedNote.getTitle());
+                        contentArea.setText(selectedNote.getContent());
+                    }
+                });
     }
 
     @FXML
     private void addNote() {
+        String title = titleField.getText();
+        String content = contentArea.getText();
+
+        if (title.trim().isEmpty() || content.trim().isEmpty()) {
+            return;
+        }
+
+        notebook.addNote(new Note(title, content));
+        notesListView.getItems().setAll(notebook.getNotes());
+
+        titleField.clear();
+        contentArea.clear();
+    }
+
+    @FXML
+    private void editNote() {
+        Note selectedNote = notesListView.getSelectionModel().getSelectedItem();
+
+        if (selectedNote == null) {
+            return;
+        }
 
         String title = titleField.getText();
         String content = contentArea.getText();
 
-        if (title == null || content == null
-                || title.trim().isEmpty()
-                || content.trim().isEmpty()) {
+        if (title.trim().isEmpty() || content.trim().isEmpty()) {
             return;
         }
 
-        Note note = new Note(title, content);
+        selectedNote.setTitle(title);
+        selectedNote.setContent(content);
 
-        notebook.addNote(note);
+        notesListView.refresh();
+        notesListView.getSelectionModel().select(selectedNote);
+    }
 
+    @FXML
+    private void deleteNote() {
+        Note selectedNote = notesListView.getSelectionModel().getSelectedItem();
+
+        if (selectedNote == null) {
+            return;
+        }
+
+        notebook.removeNote(selectedNote);
         notesListView.getItems().setAll(notebook.getNotes());
 
         titleField.clear();

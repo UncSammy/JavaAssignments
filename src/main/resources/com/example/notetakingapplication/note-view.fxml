@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="600" prefWidth="500" spacing="10"
+      style="-fx-padding: 20;"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.notetakingapplication.controller.NoteController">
+
+    <Label text="My Notebook"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+    <TextField fx:id="titleField"
+               prefWidth="400"
+               promptText="Enter note title..." />
+
+    <TextArea fx:id="contentArea"
+              prefHeight="120"
+              prefWidth="400"
+              promptText="Write your note here..."
+              wrapText="true" />
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button onAction="#addNote" prefWidth="100" text="Add" />
+        <Button onAction="#editNote" prefWidth="100" text="Edit" />
+        <Button onAction="#deleteNote" prefWidth="100" text="Delete" />
+    </HBox>
+
+    <Label text="Saved Notes"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+    <ListView fx:id="notesListView"
+              prefHeight="300"
+              VBox.vgrow="ALWAYS" />
+
+</VBox>
